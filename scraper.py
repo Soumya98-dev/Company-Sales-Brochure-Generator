@@ -2,7 +2,7 @@ import requests
 from bs4 import BeautifulSoup, Tag
 from urllib.parse import urljoin
 
-demo_url = "https://soumya98-dev.github.io/"
+demo_url = "https://basecamp.com/"
 
 
 def fetch_website_contents(url: str) -> str:
@@ -10,7 +10,7 @@ def fetch_website_contents(url: str) -> str:
     response = requests.get(url, timeout=10)
     response.raise_for_status()
 
-    html_scrap = BeautifulSoup(response.text, "html.parser")
+    html_scrap = BeautifulSoup(response.content, "html.parser")
     website_content = html_scrap.get_text(separator=" ", strip=True)
 
     return website_content
@@ -23,7 +23,7 @@ def fetch_website_links(url: str) -> set[str]:
     response = requests.get(url, timeout=10)
     response.raise_for_status()
 
-    scrap = BeautifulSoup(response.text, "html.parser")
+    scrap = BeautifulSoup(response.content, "html.parser")
 
     a_tags = scrap.find_all("a")
 
