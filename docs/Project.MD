@@ -22,10 +22,10 @@ Baseline recorded from the repository README, repository file listing and commit
 - [x] LLM-based relevant link selection and JSON parsing (reported).
 - [x] End-to-end brochure generation and Markdown formatting (reported).
 - [x] Notebook streaming functionality (confirmed by user and visible commit).
-- [ ] Establish a reproducible baseline and record existing behavior (M1.1).
+- [x] Establish a reproducible baseline and record existing behavior (M1.1).
 
 **Current milestone:** M1 — Modularisation.  
-**Next task:** M1.1 — Inspect `main.ipynb` and `scraper.py`, trace data flow, identify dependencies and verify how to reproduce current output. Report results and propose a small refactor before modifying anything. Never pretend a notebook ran if credentials or dependencies are missing.
+**Next task:** M1.2 — Extract prompt construction into small functions, then move orchestration into services while preserving the notebook demo.
 
 ## 3. Instructions for Codex
 
@@ -123,7 +123,7 @@ Target schedule: 27 Dec 2026 – 3 Jan 2027. Dates are estimates; advance on acc
 
 ### M1 — Modularise the current PoC (27 December)
 
-- [ ] **M1.1** Inspect notebook and scraper, document existing functions, prompts, data flow, dependencies and reproduction steps.
+- [x] **M1.1** Inspect notebook and scraper, document existing functions, prompts, data flow, dependencies and reproduction steps.
 - [ ] **M1.2** Move reusable scraping logic, link selection, prompts, brochure generation and streaming into small modules; preserve notebook as a demo importing those modules.
 - [ ] **M1.3** Add environment-based configuration, example environment file (no secrets), reproducible dependencies and an offline end-to-end smoke test with mocked HTTP/LLM.
 
@@ -246,6 +246,7 @@ Do not call this a production-ready service merely because it has an API or Dock
 | Date | Task | Status | Evidence / notes | Next task |
 |---|---|---|---|---|
 | 2026-12-27 | Initial notebook PoC | Reported complete | User confirmation, repository README and streaming commit visible; individual code cells and execution not independently verified | M1.1 |
+| 2026-12-27 | M1.1 | Done | [Baseline](BASELINE.md) recorded. Python 3.13.0 via python3 -B with inline assertions passed mocked scraping, both generation paths and truncation. Clean installation and live execution pending. | M1.2 |
 
 Log format for additional entries: date, task ID, Done/Partial/Blocked, actual files changed, exact test commands/results or blockers, then next task. Store longer benchmark and eval output under evaluation/results or docs and link relative paths here. Keep notes brief.
 
