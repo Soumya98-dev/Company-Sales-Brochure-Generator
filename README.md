@@ -68,7 +68,6 @@ Company-Sales-Brochure-Generator/
 
 ## Future Improvements
 
-- Streaming LLM responses
 - Concurrent webpage retrieval
 - Structured output validation using Pydantic
 - Token-based context management
