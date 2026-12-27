@@ -1,12 +1,8 @@
 # Company Sales Brochure Generator
 
-An LLM-powered application that generates company brochures
-from publicly available website content for prospective
-customers, investors, and recruitment audiences.
+An LLM-powered application that generates company brochures from publicly available website content for prospective customers, investors, and recruitment audiences.
 
-The application combines web scraping, LLM-based link
-selection, context augmentation, and content generation
-using the OpenAI API.
+The application combines web scraping, LLM-based link selection, context augmentation, and streaming content generation using the OpenAI API.
 
 ## Features
 
@@ -15,8 +11,9 @@ using the OpenAI API.
 - LLM-based relevant webpage selection
 - JSON response parsing and processing
 - Multi-stage LLM orchestration
-- Context size management through content truncation
+- Character-based context management
 - Markdown-formatted brochure generation
+- Real-time streaming of LLM-generated content
 
 ## Architecture
 
@@ -29,24 +26,48 @@ flowchart TD
     E --> F[Prepare LLM Context]
     F --> G[LLM Brochure Generation]
     G --> H[Formatted Markdown Output]
+    G --> I[Real-Time Streaming Output]
 ```
 
 ## Tech Stack
 
-- Python
-- OpenAI API
-- BeautifulSoup4
-- Requests
-- Jupyter Notebook
-- Python JSON and urllib libraries
+| Technology | Purpose | Status |
+| --- | --- | --- |
+| Python | Application logic and orchestration | Implemented |
+| OpenAI API | LLM orchestration, content generation and streaming | Implemented |
+| BeautifulSoup4 | HTML parsing and content extraction | Implemented |
+| Requests | Synchronous webpage retrieval | Implemented |
+| Jupyter Notebook | Prototyping and experimentation | Implemented |
+| FastAPI | REST API development and streaming endpoints | Planned |
+| Pydantic | Schema definition and structured output validation | Planned |
+| HTTPX | Asynchronous HTTP requests and connection pooling | Planned |
+| asyncio | Concurrent webpage retrieval | Planned |
+| tiktoken | Token counting and context budget management | Planned |
+| Pytest | Automated unit and integration testing | Planned |
+| Docker | Application containerisation | Planned |
+| GitHub Actions | CI/CD and automated testing | Planned |
 
 ## Project Structure
 
+### Architecture
+
 ```text
 Company-Sales-Brochure-Generator/
-├── main.ipynb       # LLM orchestration and brochure generation
-├── scraper.py       # Website content and link extraction
+├── app/
+│   ├── __init__.py
+│   ├── config.py
+│   ├── prompts.py
+│   └── services/
+│       ├── __init__.py
+│       ├── scraper.py
+│       ├── link_selector.py
+│       └── brochure_generator.py
+├── notebooks/
+│   └── main.ipynb
+├── .env.example
 ├── .gitignore
+├── requirements.txt
+├── Project.MD
 └── README.md
 ```
 
@@ -56,25 +77,33 @@ Company-Sales-Brochure-Generator/
 - Handling relative and absolute links
 - Managing LLM context size
 - Handling webpage character encoding
-- Grounding generated content in retrieved information
+- Grounding generated content in retrieved website information
 - Separating data retrieval from content generation
+- Streaming generated content incrementally
 
-## Current Limitations
+## Development Roadmap
 
-- Synchronous webpage retrieval
-- Limited handling of JavaScript-rendered websites
-- Character-based context truncation
-- No formal LLM evaluation framework yet
+- [x] Website content extraction and URL resolution
+- [x] LLM-based relevant link selection
+- [x] End-to-end brochure generation
+- [x] Real-time streaming
+- [x] Modular Python application architecture
+- [ ] Concurrent webpage retrieval using asyncio and HTTPX
+- [ ] Structured output validation using Pydantic
+- [ ] Token-based context management
+- [ ] FastAPI integration with structured and streaming endpoints
+- [ ] Automated testing and LLM evaluation
+- [ ] Docker containerisation
+- [ ] GitHub Actions CI/CD
 
-## Future Improvements
-
-- Concurrent webpage retrieval
-- Structured output validation using Pydantic
-- Token-based context management
-- Automated testing and LLM evaluation
-- FastAPI integration
+Detailed implementation milestones, acceptance criteria, and progress tracking are documented in [Project.MD](./docs/Project.MD).
 
 ## Project Status
 
-- Functional proof of concept — core brochure generation
-- pipeline implemented and tested on publicly available websites.
+**Functional proof of concept:** the core brochure generation pipeline and real-time streaming have been implemented and refactored the notebook into a modular Python application
+
+The next milestone is improvements to retrieval performance, output validation, context management, API integration, and reliability.
+
+## Acknowledgement
+
+The initial proof of concept was developed while following the [AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents](https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/) course. The development roadmap covers planned independent engineering extensions beyond the initial course project.
