@@ -61,13 +61,14 @@ Company-Sales-Brochure-Generator/
 │       ├── __init__.py
 │       ├── scraper.py
 │       ├── link_selector.py
+│       ├── context_manager.py
 │       └── brochure_generator.py
 ├── notebooks/
 │   └── main.ipynb
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
-├── Project.MD
+├── docs/Project.MD
 └── README.md
 ```
 
@@ -100,9 +101,7 @@ Detailed implementation milestones, acceptance criteria, and progress tracking a
 
 ## Project Status
 
-**Functional proof of concept:** the core brochure generation pipeline and real-time streaming have been implemented and refactored the notebook into a modular Python application
-
-The next milestone is improvements to retrieval performance, output validation, context management, API integration, and reliability.
+The notebook renders Markdown from the Python services. `generate_brochur` returns the full text and `stream_brochure` yields nonempty text chunks. Both accept a company name, URL, client and model. Offline checks used mocked HTTP and model responses.
 
 ## Acknowledgement
 
