@@ -1,13 +1,13 @@
-import requests
 from bs4 import BeautifulSoup, Tag
 from urllib.parse import urljoin
+import httpx
 
 demo_url = "https://basecamp.com/"
 
 
-def fetch_website_contents(url: str) -> str:
+async def fetch_website_contents(url: str, client: httpx.AsyncClient) -> str:
     """Fetch and extract plain text from a webpage"""
-    response = requests.get(url, timeout=10)
+    response = await client.get(url, timeout=10)
     response.raise_for_status()
 
     html_scrap = BeautifulSoup(response.content, "html.parser")
@@ -16,11 +16,11 @@ def fetch_website_contents(url: str) -> str:
     return website_content
 
 
-def fetch_website_links(url: str) -> set[str]:
+async def fetch_website_links(url: str, client: httpx.AsyncClient) -> set[str]:
     """Extact unique absolute HTTP and HTTPS links from a webpage"""
     links: set[str] = set()
 
-    response = requests.get(url, timeout=10)
+    response = await client.get(url, timeout=10)
     response.raise_for_status()
 
     scrap = BeautifulSoup(response.content, "html.parser")
@@ -49,6 +49,6 @@ def fetch_website_links(url: str) -> set[str]:
     return links
 
 
-if __name__ == "__main__":
-    print(fetch_website_contents(demo_url))
-    print(fetch_website_links(demo_url))
+# if __name__ == "__main__":
+#     print(fetch_website_contents(demo_url, client))
+#     print(fetch_website_links(demo_url))

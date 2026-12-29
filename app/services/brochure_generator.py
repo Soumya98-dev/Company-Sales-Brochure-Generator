@@ -8,8 +8,8 @@ from openai.types.chat import (
 )  
 
 
-def generate_brochur(company_name, url, client, model):
-    website_content = fetch_page_and_all_relevant_links(url, client, model)
+async def generate_brochur(company_name, url, client, model):
+    website_content = await fetch_page_and_all_relevant_links(url, client, model)
     
     user_prompt = get_brochure_user_prompt(company_name, website_content)
     
@@ -30,14 +30,14 @@ def generate_brochur(company_name, url, client, model):
     return result
     
 # Stream Brochures
-def stream_brochure(company_name, url, client, model):
+async def stream_brochure(company_name, url, client, model):
     
     system_prompt_prefix: ChatCompletionSystemMessageParam = {
         "role": "system",
         "content": get_brochure_system_prompt()
     }
     
-    links = fetch_page_and_all_relevant_links(url, client, model)
+    links = await fetch_page_and_all_relevant_links(url, client, model)
     
     user_prompt_prefix: ChatCompletionUserMessageParam = {
         "role": "user",

@@ -36,11 +36,10 @@ flowchart TD
 | Python | Application logic and orchestration | Implemented |
 | OpenAI API | LLM orchestration, content generation and streaming | Implemented |
 | BeautifulSoup4 | HTML parsing and content extraction | Implemented |
-| Requests | Synchronous webpage retrieval | Implemented |
 | Jupyter Notebook | Prototyping and experimentation | Implemented |
 | FastAPI | REST API development and streaming endpoints | Planned |
 | Pydantic | Schema definition and structured output validation | Planned |
-| HTTPX | Asynchronous HTTP requests and connection pooling | Planned |
+| HTTPX | Asynchronous HTTP requests and connection pooling | Implemented |
 | asyncio | Concurrent webpage retrieval | Planned |
 | tiktoken | Token counting and context budget management | Planned |
 | Pytest | Automated unit and integration testing | Planned |
@@ -113,7 +112,7 @@ The tests use mocked HTTP and model responses and require no API key. For the no
 
 ## Project Status
 
-The notebook renders Markdown from the Python services. `generate_brochur` returns the full text and `stream_brochure` yields nonempty text chunks. Both accept a company name, URL, client and model. Offline checks used mocked HTTP and model responses.
+Each run reuses one HTTPX client and fetches pages sequentially. The notebook renders Markdown from the Python services. `generate_brochur` returns the full text when awaited and `stream_brochure` yields nonempty text chunks via async iteration. Both accept a company name, URL, client and model. Offline checks used mocked HTTP and model responses.
 
 ## Acknowledgement
 
