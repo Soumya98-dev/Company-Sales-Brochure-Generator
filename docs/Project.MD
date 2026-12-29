@@ -24,8 +24,8 @@ Baseline recorded from the repository README, repository file listing and commit
 - [x] Notebook streaming functionality (confirmed by user and visible commit).
 - [x] Establish a reproducible baseline and record existing behavior (M1.1).
 
-**Current milestone:** M1 — Modularisation.  
-**Next task:** M1.3 — Configure the model and client at runtime, document environment variables, pin dependencies and add an offline smoke test.
+**Current milestone:** M2 — Concurrent webpage retrieval.  
+**Next task:** M2.1 — Use a shared HTTPX AsyncClient for asynchronous retrieval while preserving parsing, URL resolution and page order.
 
 ## 3. Instructions for Codex
 
@@ -125,7 +125,7 @@ Target schedule: 27 Dec 2026 – 3 Jan 2027. Dates are estimates; advance on acc
 
 - [x] **M1.1** Inspect notebook and scraper, document existing functions, prompts, data flow, dependencies and reproduction steps.
 - [x] **M1.2** Move reusable scraping logic, link selection, prompts, brochure generation and streaming into small modules; preserve notebook as a demo importing those modules.
-- [ ] **M1.3** Add environment-based configuration, example environment file (no secrets), reproducible dependencies and an offline end-to-end smoke test with mocked HTTP/LLM.
+- [x] **M1.3** Add environment-based configuration, example environment file (no secrets), reproducible dependencies and an offline end-to-end smoke test with mocked HTTP/LLM.
 
 **Acceptance:** pipeline can be invoked from Python outside Jupyter; original notebook behavior is preserved; smoke test passes; configuration and errors are understandable; no keys committed. Record any unverified live behavior separately.
 
@@ -248,6 +248,7 @@ Do not call this a production-ready service merely because it has an API or Dock
 | 2026-12-27 | Initial notebook PoC | Reported complete | User confirmation, repository README and streaming commit visible; individual code cells and execution not independently verified | M1.1 |
 | 2026-12-27 | M1.1 | Done | [Baseline](BASELINE.md) recorded. Python 3.13.0 via python3 -B with inline assertions passed mocked scraping, both generation paths and truncation. Clean installation and live execution pending. | M1.2 |
 | 2026-12-29 | M1.2 | Done | Extracted prompts, selection, context and generation into app modules. Python 3.13 via python3 -B with inline assertions and mocked HTTP, model and display passed both notebook demos, identical source prompts and incremental streaming with empty chunks skipped. Live execution pending. | M1.3 |
+| 2026-12-29 | M1.3 | Done | Added runtime model configuration, notebook setup, .env.example, pinned direct dependencies and tests. `.venv/bin/python -m pytest -q --rootdir=. tests` passed all 4 tests, including selected page text in the mocked brochure request. Live execution pending. | M2.1 |
 
 Log format for additional entries: date, task ID, Done/Partial/Blocked, actual files changed, exact test commands/results or blockers, then next task. Store longer benchmark and eval output under evaluation/results or docs and link relative paths here. Keep notes brief.
 

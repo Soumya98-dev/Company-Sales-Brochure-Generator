@@ -1,0 +1,7 @@
+requests==2.32.3
+beautifulsoup4==4.13.4
+python-dotenv==1.0.1
+openai==1.59.8
+ipython==8.32.0
+ipykernel==6.29.5
+pytest==8.3.5

@@ -99,6 +99,18 @@ Company-Sales-Brochure-Generator/
 
 Detailed implementation milestones, acceptance criteria, and progress tracking are documented in [Project.MD](./docs/Project.MD).
 
+## Local setup and offline tests
+
+From the repository root with Python 3.12 or newer, run:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pytest -q --rootdir=. tests
+```
+
+The tests use mocked HTTP and model responses and require no API key. For the notebook, use the virtual environment as the kernel and follow `.env.example` for local settings. The notebook loads `.env` before creating the client. A missing or blank `OPENAI_MODEL` defaults to `gpt-6-luna`. Live calls require `OPENAI_API_KEY` and access to the chosen model.
+
 ## Project Status
 
 The notebook renders Markdown from the Python services. `generate_brochur` returns the full text and `stream_brochure` yields nonempty text chunks. Both accept a company name, URL, client and model. Offline checks used mocked HTTP and model responses.
