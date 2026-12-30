@@ -25,7 +25,7 @@ Baseline recorded from the repository README, repository file listing and commit
 - [x] Establish a reproducible baseline and record existing behavior (M1.1).
 
 **Current milestone:** M2 — Concurrent webpage retrieval.  
-**Next task:** M2.2 — Bound concurrent page retrieval and preserve selection order.
+**Next task:** M2.3 — Introduce typed page results and handle partial retrieval failures.
 
 ## 3. Instructions for Codex
 
@@ -137,7 +137,7 @@ Target schedule: 27 Dec 2026 – 3 Jan 2027. Dates are estimates; advance on acc
 Prerequisite: M1.
 
 - [x] **M2.1** Replace blocking requests in the retrieval path with a reused HTTPX AsyncClient and async functions. Preserve URL resolution, content parsing and ordering.
-- [ ] **M2.2** Use asyncio.gather (or structured concurrency) and a configurable semaphore. Start with at most 5 simultaneous fetches and 8 selected pages; document tunable defaults, per-request timeout and overall deadline.
+- [x] **M2.2** Use asyncio.gather (or structured concurrency) and a configurable semaphore. Start with at most 5 simultaneous fetches and 8 selected pages; document tunable defaults, per-request timeout and overall deadline.
 - [ ] **M2.3** Return typed fetched-page results (source URL, extracted text, status/error). Handle timeouts, partial failure, bounded retry for transient failures, duplicate links, invalid URLs and non-HTML content. Do not silently discard all failures.
 - [ ] **M2.4** Enforce fetch safety before any API exposure: HTTP(S) only; canonicalise and allow only approved same-site links; reject credentials-in-URL, loopback/private/link-local/reserved IPs including IPv6 and cloud metadata targets; validate DNS results, every redirect and actual connection destination or use a restrictive outbound proxy/egress policy against DNS rebinding. Limit redirect count and response bytes, respect robots/site terms and avoid crawling aggressively. Do not bypass access controls.
 - [ ] **M2.5** Test concurrency limits and partial failures with deterministic mock responses. Compare sequential vs concurrent retrieval using identical fixtures; report actual elapsed time and conditions, not guessed speedups.
@@ -250,6 +250,7 @@ Do not call this a production-ready service merely because it has an API or Dock
 | 2026-12-29 | M1.2 | Done | Extracted prompts, selection, context and generation into app modules. Python 3.13 via python3 -B with inline assertions and mocked HTTP, model and display passed both notebook demos, identical source prompts and incremental streaming with empty chunks skipped. Live execution pending. | M1.3 |
 | 2026-12-29 | M1.3 | Done | Added runtime model configuration, notebook setup, .env.example, pinned direct dependencies and tests. `.venv/bin/python -m pytest -q --rootdir=. tests` passed all 4 tests, including selected page text in the mocked brochure request. Live execution pending. | M2.1 |
 | 2026-12-30 | M2.1 | Done | Migrated retrieval and notebook to HTTPX async calls. `.venv/bin/python -m pytest -q --rootdir=. tests` passed all 4 tests. Offline notebook checks preserved source order and incremental display. Model calls remain synchronous. | M2.2 |
+| 2026-12-30 | M2.2 | Done | Context manager and README updated. `.venv/bin/python -m pytest -q --rootdir=. tests` passed 4 tests. Inline async fixtures verified the eight-page cap, peak concurrency of five and two, stable order and timeout cancellation. A delayed homepage timed out before selection. Synchronous model calls can delay cancellation. | M2.3 |
 
 Log format for additional entries: date, task ID, Done/Partial/Blocked, actual files changed, exact test commands/results or blockers, then next task. Store longer benchmark and eval output under evaluation/results or docs and link relative paths here. Keep notes brief.
 

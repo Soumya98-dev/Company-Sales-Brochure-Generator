@@ -19,14 +19,20 @@ The application combines web scraping, LLM-based link selection, context augment
 
 ```mermaid
 flowchart TD
-    A[Company Name and Website URL] --> B[Extract Website Links]
-    B --> C[LLM-Based Link Selection]
-    C --> D[Parse JSON Response]
-    D --> E[Retrieve Relevant Webpage Content]
-    E --> F[Prepare LLM Context]
-    F --> G[LLM Brochure Generation]
-    G --> H[Formatted Markdown Output]
-    G --> I[Real-Time Streaming Output]
+    A["Notebook or Python caller"] --> B["Choose full or streamed Markdown"]
+    B --> C["context_manager.py opens one HTTPX AsyncClient"]
+    C --> D["scraper.py extracts homepage text"]
+    D --> E["scraper.py fetches the homepage again to extract links"]
+    E --> F["link_selector.py asks OpenAI to select links and parses JSON"]
+    F --> G["Skip the homepage and keep up to 8 selected pages"]
+    G --> H["Fetch up to 5 pages at once with asyncio"]
+    H --> I["Combine homepage and page text in selection order"]
+    I --> J["prompts.py limits the user prompt to 5,000 characters"]
+    J --> K["brochure_generator.py calls OpenAI"]
+    K --> L["generate_brochur returns Markdown"]
+    K --> M["stream_brochure yields text chunks"]
+    L --> N["Notebook renders Markdown"]
+    M --> N
 ```
 
 ## Tech Stack
@@ -40,15 +46,13 @@ flowchart TD
 | FastAPI | REST API development and streaming endpoints | Planned |
 | Pydantic | Schema definition and structured output validation | Planned |
 | HTTPX | Asynchronous HTTP requests and connection pooling | Implemented |
-| asyncio | Concurrent webpage retrieval | Planned |
+| asyncio | Concurrent webpage retrieval | Implemented |
 | tiktoken | Token counting and context budget management | Planned |
-| Pytest | Automated unit and integration testing | Planned |
+| Pytest | Offline configuration and pipeline tests | Implemented |
 | Docker | Application containerisation | Planned |
 | GitHub Actions | CI/CD and automated testing | Planned |
 
 ## Project Structure
-
-### Architecture
 
 ```text
 Company-Sales-Brochure-Generator/
@@ -64,10 +68,15 @@ Company-Sales-Brochure-Generator/
 │       └── brochure_generator.py
 ├── notebooks/
 │   └── main.ipynb
+├── tests/
+│   ├── test_config.py
+│   └── test_generator.py
+├── docs/
+│   ├── BASELINE.md
+│   └── Project.MD
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
-├── docs/Project.MD
 └── README.md
 ```
 
@@ -88,7 +97,7 @@ Company-Sales-Brochure-Generator/
 - [x] End-to-end brochure generation
 - [x] Real-time streaming
 - [x] Modular Python application architecture
-- [ ] Concurrent webpage retrieval using asyncio and HTTPX
+- [x] Concurrent webpage retrieval using asyncio and HTTPX
 - [ ] Structured output validation using Pydantic
 - [ ] Token-based context management
 - [ ] FastAPI integration with structured and streaming endpoints
@@ -112,7 +121,11 @@ The tests use mocked HTTP and model responses and require no API key. For the no
 
 ## Project Status
 
-Each run reuses one HTTPX client and fetches pages sequentially. The notebook renders Markdown from the Python services. `generate_brochur` returns the full text when awaited and `stream_brochure` yields nonempty text chunks via async iteration. Both accept a company name, URL, client and model. Offline checks used mocked HTTP and model responses.
+Each run reuses one HTTPX client. After homepage retrieval and link selection, selected pages load concurrently. The context preserves selection order.
+
+`fetch_page_and_all_relevant_links` accepts three keyword settings. `max_pages=8` caps selected pages after skipping the homepage. `max_concurrency=5` limits simultaneous page fetches. `retrieval_timeout=30.0` sets a deadline in seconds for the whole retrieval block. The scraper uses a 10-second HTTPX timeout for individual network operations. The synchronous model call can delay cancellation until it returns.
+
+The notebook renders Markdown from the Python services. `generate_brochur` returns the full text when awaited and `stream_brochure` yields nonempty text chunks via async iteration. Both accept a company name, URL, client and model. Offline checks used mocked HTTP and model responses.
 
 ## Acknowledgement
 
