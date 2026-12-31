@@ -7,6 +7,8 @@ The application combines web scraping, LLM-based link selection, context augment
 ## Features
 
 - Website content extraction using BeautifulSoup
+- Bounded asynchronous webpage retrieval with HTTPX and asyncio
+- Stable source ordering and partial-failure reporting
 - Absolute URL resolution and duplicate link removal
 - LLM-based relevant webpage selection
 - JSON response parsing and processing
@@ -43,14 +45,11 @@ flowchart TD
 | OpenAI API | LLM orchestration, content generation and streaming | Implemented |
 | BeautifulSoup4 | HTML parsing and content extraction | Implemented |
 | Jupyter Notebook | Prototyping and experimentation | Implemented |
-| FastAPI | REST API development and streaming endpoints | Planned |
+| FastAPI | Local REST API and streaming endpoints | Planned |
 | Pydantic | Schema definition and structured output validation | Planned |
 | HTTPX | Asynchronous HTTP requests and connection pooling | Implemented |
 | asyncio | Concurrent webpage retrieval | Implemented |
-| tiktoken | Token counting and context budget management | Planned |
 | Pytest | Offline configuration and pipeline tests | Implemented |
-| Docker | Application containerisation | Planned |
-| GitHub Actions | CI/CD and automated testing | Planned |
 
 ## Project Structure
 
@@ -100,13 +99,10 @@ Company-Sales-Brochure-Generator/
 - [x] Modular Python application architecture
 - [x] Concurrent webpage retrieval using asyncio and HTTPX
 - [ ] Structured output validation using Pydantic
-- [ ] Token-based context management
-- [ ] FastAPI integration with structured and streaming endpoints
-- [ ] Automated testing and LLM evaluation
-- [ ] Docker containerisation
-- [ ] GitHub Actions CI/CD
-
-Detailed implementation milestones, acceptance criteria, and progress tracking are documented in [Project.MD](./docs/Project.MD).
+- [ ] Validate LLM-selected URLs against discovered allowed links
+- [ ] Local FastAPI generation and Markdown streaming endpoints
+- [ ] Complete focused regression and API tests
+- [ ] Verify local demo and finalize documentation
 
 ## Local setup and offline tests
 
@@ -130,4 +126,4 @@ The notebook renders Markdown from the Python services. `generate_brochur` retur
 
 ## Acknowledgement
 
-The initial proof of concept was developed while following the [AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents](https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/) course. The development roadmap covers planned independent engineering extensions beyond the initial course project.
+The initial proof of concept was developed while following the [AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents](https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/) course.
