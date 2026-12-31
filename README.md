@@ -24,7 +24,7 @@ flowchart TD
     C --> D["scraper.py extracts homepage text"]
     D --> E["scraper.py fetches the homepage again to extract links"]
     E --> F["link_selector.py asks OpenAI to select links and parses JSON"]
-    F --> G["Skip the homepage and keep up to 8 selected pages"]
+    F --> G["Skip the homepage and duplicates and keep up to 8 pages"]
     G --> H["Fetch up to 5 pages at once with asyncio"]
     H --> I["Combine homepage and page text in selection order"]
     I --> J["prompts.py limits the user prompt to 5,000 characters"]
@@ -70,6 +70,7 @@ Company-Sales-Brochure-Generator/
 │   └── main.ipynb
 ├── tests/
 │   ├── test_config.py
+│   ├── test_context_manager.py
 │   └── test_generator.py
 ├── docs/
 │   ├── BASELINE.md
@@ -121,9 +122,9 @@ The tests use mocked HTTP and model responses and require no API key. For the no
 
 ## Project Status
 
-Each run reuses one HTTPX client. After homepage retrieval and link selection, selected pages load concurrently. The context preserves selection order.
+Each run reuses one HTTPX client. After homepage retrieval and link selection, selected pages load concurrently. The context preserves selection order. Retrieval returns Markdown in `RetrievalResult.context` and records selected-page timeouts and HTTP errors in `failed_pages`.
 
-`fetch_page_and_all_relevant_links` accepts three keyword settings. `max_pages=8` caps selected pages after skipping the homepage. `max_concurrency=5` limits simultaneous page fetches. `retrieval_timeout=30.0` sets a deadline in seconds for the whole retrieval block. The scraper uses a 10-second HTTPX timeout for individual network operations. The synchronous model call can delay cancellation until it returns.
+`fetch_page_and_all_relevant_links` accepts three keyword settings. `max_pages=8` caps selected pages after skipping the homepage and duplicate URLs. `max_concurrency=5` limits simultaneous page fetches. `retrieval_timeout=30.0` sets a deadline in seconds for the whole retrieval block. The scraper uses a 10-second HTTPX timeout for individual network operations. The synchronous model call can delay cancellation until it returns.
 
 The notebook renders Markdown from the Python services. `generate_brochur` returns the full text when awaited and `stream_brochure` yields nonempty text chunks via async iteration. Both accept a company name, URL, client and model. Offline checks used mocked HTTP and model responses.
 

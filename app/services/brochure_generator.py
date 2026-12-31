@@ -11,7 +11,7 @@ from openai.types.chat import (
 async def generate_brochur(company_name, url, client, model):
     website_content = await fetch_page_and_all_relevant_links(url, client, model)
     
-    user_prompt = get_brochure_user_prompt(company_name, website_content)
+    user_prompt = get_brochure_user_prompt(company_name, website_content.context)
     
     # LLM API call
     system_prompt_prefix: ChatCompletionSystemMessageParam = {
@@ -41,7 +41,7 @@ async def stream_brochure(company_name, url, client, model):
     
     user_prompt_prefix: ChatCompletionUserMessageParam = {
         "role": "user",
-        "content": get_brochure_user_prompt(company_name, links)
+        "content": get_brochure_user_prompt(company_name, links.context)
     }
     
     

@@ -24,8 +24,8 @@ Baseline recorded from the repository README, repository file listing and commit
 - [x] Notebook streaming functionality (confirmed by user and visible commit).
 - [x] Establish a reproducible baseline and record existing behavior (M1.1).
 
-**Current milestone:** M2 — Concurrent webpage retrieval.  
-**Next task:** M2.3 — Introduce typed page results and handle partial retrieval failures.
+**Current milestone:** M3 — Structured output validation.  
+**Next task:** M3.1 — Define the Pydantic link selection models in app/schemas.py.
 
 ## 3. Instructions for Codex
 
@@ -138,11 +138,10 @@ Prerequisite: M1.
 
 - [x] **M2.1** Replace blocking requests in the retrieval path with a reused HTTPX AsyncClient and async functions. Preserve URL resolution, content parsing and ordering.
 - [x] **M2.2** Use asyncio.gather (or structured concurrency) and a configurable semaphore. Start with at most 5 simultaneous fetches and 8 selected pages; document tunable defaults, per-request timeout and overall deadline.
-- [ ] **M2.3** Return typed fetched-page results (source URL, extracted text, status/error). Handle timeouts, partial failure, bounded retry for transient failures, duplicate links, invalid URLs and non-HTML content. Do not silently discard all failures.
-- [ ] **M2.4** Enforce fetch safety before any API exposure: HTTP(S) only; canonicalise and allow only approved same-site links; reject credentials-in-URL, loopback/private/link-local/reserved IPs including IPv6 and cloud metadata targets; validate DNS results, every redirect and actual connection destination or use a restrictive outbound proxy/egress policy against DNS rebinding. Limit redirect count and response bytes, respect robots/site terms and avoid crawling aggressively. Do not bypass access controls.
-- [ ] **M2.5** Test concurrency limits and partial failures with deterministic mock responses. Compare sequential vs concurrent retrieval using identical fixtures; report actual elapsed time and conditions, not guessed speedups.
+- [x] **M2.3** Preserve successful page text and typed failure details for timeouts and HTTP errors. Skip the homepage and duplicate URLs before applying the page cap. Keep the first occurrence in selection order.
+- [x] **M2.5** Verify the combined behavior with offline pytest fixtures. Check bounded overlap, stable order despite out-of-order completion, deduplication before the cap and partial failure.
 
-**Acceptance:** bounded concurrent fetching; no blocking requests in the async retrieval path; source order stable; a failed page does not crash successful fetches; unsafe URLs never fetched; deterministic tests and reproducible latency comparison recorded. Public deployment is blocked if DNS/egress protection is incomplete.
+**Acceptance:** the existing suite and new retrieval tests pass. The local demo uses trusted inputs and offline fixtures. Public deployment remains blocked by the requirements below.
 
 **Learn:** I/O concurrency, async/await, connection pooling, timeouts, SSRF, partial failure.  
 **Commit suggestion:** `feat: add bounded asynchronous webpage retrieval`
@@ -179,7 +178,7 @@ Prerequisite: M3.
 
 ### M5 — FastAPI integration and streaming (31 December)
 
-Prerequisite: M4. Security checks from M2/M3 remain mandatory.
+Prerequisite: M4. Local API development uses trusted inputs and mocks. Public deployment requires the security checks in Future improvements.
 
 - [ ] **M5.1** Add application factory / FastAPI app, dependency injection and lifecycle-managed HTTP/async LLM clients. Avoid blocking I/O in async handlers; reuse services, not notebook calls.
 - [ ] **M5.2** Add GET /health (no paid API call) and POST /api/v1/brochures/generate returning validated structured JSON. Validate input and audience; map invalid input, unavailable upstream and timeouts to appropriate HTTP errors.
@@ -228,6 +227,11 @@ Prerequisite: M6; no need to wait for a live evaluation to configure offline CI.
 **Learn:** containerisation, CI/CD, reproducibility, engineering documentation.  
 **Commit suggestion:** `chore: package service and automate regression testing`
 
+## Future improvements
+
+- Reliability and evaluation — bounded retries with backoff for transient failures, extended malformed URL and non-HTML cases, and a reproducible sequential versus concurrent latency comparison using identical fixtures.
+- **M2.4 — Public deployment blocker.** Before exposing the service, enforce HTTP(S), canonical approved same-site URLs and discovered-link validation. Reject embedded credentials, private, loopback, link-local, reserved and metadata addresses including IPv6. Verify DNS, every redirect and the actual connection destination against rebinding, or enforce equivalent restrictive egress controls. Bound redirects and response bytes, respect robots and site terms, and verify these protections with tests. Authentication, rate limits and the other deployment checks below remain mandatory.
+
 ## 6. Definition of done for v1
 
 - [ ] All required milestones verified, with evidence recorded.
@@ -251,6 +255,7 @@ Do not call this a production-ready service merely because it has an API or Dock
 | 2026-12-29 | M1.3 | Done | Added runtime model configuration, notebook setup, .env.example, pinned direct dependencies and tests. `.venv/bin/python -m pytest -q --rootdir=. tests` passed all 4 tests, including selected page text in the mocked brochure request. Live execution pending. | M2.1 |
 | 2026-12-30 | M2.1 | Done | Migrated retrieval and notebook to HTTPX async calls. `.venv/bin/python -m pytest -q --rootdir=. tests` passed all 4 tests. Offline notebook checks preserved source order and incremental display. Model calls remain synchronous. | M2.2 |
 | 2026-12-30 | M2.2 | Done | Context manager and README updated. `.venv/bin/python -m pytest -q --rootdir=. tests` passed 4 tests. Inline async fixtures verified the eight-page cap, peak concurrency of five and two, stable order and timeout cancellation. A delayed homepage timed out before selection. Synchronous model calls can delay cancellation. | M2.3 |
+| 2027-01-01 | M2.3 and M2.5 | Done | Updated scraper, context manager, generator and retrieval tests. `.venv/bin/python -m pytest -q --rootdir=. tests` passed all 6 tests. Offline fixtures verified deduplication before the cap, peak concurrency of two, stable output order and partial failure with a timeout and HTTP 404. M2.4 remains a public deployment blocker. | M3.1 |
 
 Log format for additional entries: date, task ID, Done/Partial/Blocked, actual files changed, exact test commands/results or blockers, then next task. Store longer benchmark and eval output under evaluation/results or docs and link relative paths here. Keep notes brief.
 

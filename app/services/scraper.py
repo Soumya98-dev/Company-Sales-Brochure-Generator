@@ -5,7 +5,7 @@ import httpx
 demo_url = "https://basecamp.com/"
 
 
-async def fetch_website_contents(url: str, client: httpx.AsyncClient) -> str:
+async def fetch_website_contents(url: str, client: httpx.AsyncClient) -> tuple[str, int]:
     """Fetch and extract plain text from a webpage"""
     response = await client.get(url, timeout=10)
     response.raise_for_status()
@@ -13,7 +13,7 @@ async def fetch_website_contents(url: str, client: httpx.AsyncClient) -> str:
     html_scrap = BeautifulSoup(response.content, "html.parser")
     website_content = html_scrap.get_text(separator=" ", strip=True)
 
-    return website_content
+    return website_content, response.status_code
 
 
 async def fetch_website_links(url: str, client: httpx.AsyncClient) -> set[str]:
